@@ -1,0 +1,905 @@
+/* # Product-specific styles keep the existing page particles and gradients visible underneath. */
+.hero {
+    position: relative;
+    padding: 160px 24px 36px;
+    z-index: 1;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 30px 0 0;
+    background: linear-gradient(#308fef07 1px, transparent 1px),
+        linear-gradient(90deg, #308fef07 1px, transparent 1px);
+    background-size: 76px 76px;
+    mask-image: radial-gradient(ellipse at 70% 40%, #000, transparent 70%);
+    pointer-events: none;
+}
+
+.heroInner {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.heroGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 24px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    color: #4ec8ef;
+    font: 10px monospace;
+    letter-spacing: 0.18em;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #4ec8ef;
+}
+
+.heroTitle {
+    font-size: clamp(46px, 5vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -0.065em;
+    font-weight: 650;
+    margin-bottom: 28px;
+}
+
+.heroTitle > span {
+    display: block;
+    background: linear-gradient(110deg, #4ec8ef, #308fef 55%, #4460ef);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.12em;
+}
+
+.heroDescription {
+    max-width: 470px;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.heroActions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.primaryLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    border: 1px solid #308fef;
+    border-radius: 8px;
+    background: #023dbb;
+    color: #fff;
+    padding: 15px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 32px #023dbb35;
+    transition: background 200ms;
+}
+
+.primaryLink:hover {
+    background: #308fef;
+}
+
+.secondaryLink {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.secondaryLink:hover {
+    color: #4ec8ef;
+}
+
+.heroVisual {
+    position: relative;
+    min-width: 0;
+}
+
+.heroVisual::before {
+    content: "";
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: #023dbb20;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+.productNav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #308fef30;
+    border-bottom: 1px solid #308fef20;
+    margin-top: 48px;
+}
+
+.productNav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 18px;
+    color: #94a3b8;
+    font-size: 12px;
+    border-right: 1px solid #308fef20;
+    transition: color 200ms, background 200ms;
+}
+
+.productNav a:last-child {
+    border-right: 0;
+}
+
+.productNav a:hover {
+    color: #4ec8ef;
+    background: #308fef08;
+}
+
+.productNav a > span:first-child {
+    color: #4ec8ef;
+    font: 9px monospace;
+}
+
+.catalog {
+    position: relative;
+    z-index: 1;
+    max-width: 1328px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    scroll-margin-top: 110px;
+}
+
+.catalogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.catalogHeader h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+}
+
+.catalogHeader p {
+    max-width: 360px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+/* # Alternating product spreads use one short overview per row; full detail is opt-in. */
+.card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 48px;
+    min-width: 0;
+    padding: 36px 0;
+    border-bottom: 1px solid #308fef30;
+    scroll-margin-top: 115px;
+}
+
+.card:hover {
+    border-color: #4ec8ef60;
+}
+
+
+.productNumber {
+    color: #94a3b8;
+    font: 9px monospace;
+    letter-spacing: 0.15em;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.suiteBadge,
+.betaBadge {
+    border: 1px solid #308fef40;
+    border-radius: 5px;
+    padding: 4px 7px;
+    color: #4ec8ef;
+    background: #308fef0a;
+    font-size: 9px;
+}
+
+.betaBadge {
+    border-color: #ffc85740;
+    color: #ffc857;
+    background: #ffc85708;
+}
+
+.preview {
+    position: relative;
+    margin: 0;
+    border: 1px solid #308fef30;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #080808;
+    box-shadow: 0 12px 44px #023dbb0c;
+}
+
+.windowBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #308fef20;
+    color: #94a3b8;
+    font: 8px monospace;
+}
+
+.windowDots {
+    display: flex;
+    gap: 4px;
+}
+
+.windowDots i {
+    height: 4px;
+    width: 4px;
+    border-radius: 50%;
+    background: #308fef80;
+}
+
+.windowMark {
+    color: #4ec8ef;
+}
+
+.dashboardPreview,
+.frameworkPreview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.95;
+    overflow: hidden;
+}
+
+.dashboardPreview {
+    background: #191919;
+}
+
+.dashboardImage {
+    object-fit: contain;
+}
+
+.frameworkPreview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #023dbb22, transparent 70%);
+}
+
+.previewGrid {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#308fef0a 1px, transparent 1px),
+        linear-gradient(90deg, #308fef0a 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse, #000, transparent 80%);
+}
+
+.logoOrbit {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid #308fef30;
+    border-radius: 50%;
+    box-shadow: 0 0 0 32px #308fef06, 0 0 0 64px #308fef04;
+}
+
+.logoOrbit::after {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    border: 1px dashed #4ec8ef40;
+    animation: productOrbit 40s linear infinite;
+}
+
+.frameworkLogo {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    padding: 8px;
+    filter: drop-shadow(0 0 24px #308fef30);
+}
+
+.visualAnnotation {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    color: #4ec8ef;
+    font: 7px monospace;
+    letter-spacing: 0.12em;
+}
+
+.stageTrack {
+    position: absolute;
+    bottom: 18px;
+    display: flex;
+    gap: 6px;
+    width: 45%;
+}
+
+.stageTrack > span {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: #4ec8ef;
+    animation: productStage 3.8s ease-in-out infinite;
+}
+
+.previewCaption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-top: 1px solid #308fef20;
+    color: #94a3b8;
+    font: 7px monospace;
+    letter-spacing: 0.1em;
+}
+
+.captionDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4ec8ef;
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px 0;
+}
+
+.category {
+    color: #4ec8ef;
+    font: 9px monospace;
+    letter-spacing: 0.12em;
+}
+
+.productName {
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    color: #f8fafc;
+}
+
+.tagline {
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+    max-width: 480px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin-bottom: 28px;
+}
+
+.features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.features li > span {
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border: 1px solid #4ec8ef;
+    margin-top: 6px;
+}
+
+.cardBottom {
+    padding-top: 18px;
+}
+
+.bestFor {
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.bestFor > span {
+    display: block;
+    color: #4ec8ef;
+    font: 8px monospace;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.cardActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.productLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 500;
+    background: #023dbb;
+    border: 1px solid #308fef60;
+    border-radius: 7px;
+    padding: 12px 15px;
+    transition: background 200ms;
+}
+
+.productLink:hover {
+    background: #308fef;
+}
+
+.previewLink {
+    color: #94a3b8;
+    font-size: 10px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.previewLink:hover {
+    color: #4ec8ef;
+}
+
+.primaryLink:focus-visible,
+.secondaryLink:focus-visible,
+.productNav a:focus-visible,
+.productLink:focus-visible,
+.previewLink:focus-visible {
+    outline: 2px solid #4ec8ef;
+    outline-offset: 4px;
+}
+
+@keyframes productOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes productStage {
+    0%, 100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+}
+
+/* # Stack the hero before its diagram or text becomes compressed on smaller screens. */
+@media (max-width: 1050px) {
+    .heroGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .heroTitle {
+        font-size: clamp(46px, 7vw, 76px);
+        max-width: 750px;
+    }
+
+    .heroDescription {
+        max-width: 600px;
+    }
+
+    .heroVisual {
+        max-width: 740px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero {
+        padding-top: 140px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding: 120px 20px 20px;
+    }
+
+    .heroTitle {
+        font-size: clamp(42px, 9vw, 64px);
+    }
+
+    .heroDescription {
+        font-size: 14px;
+    }
+
+    .productNav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 20px;
+    }
+
+    .productNav a {
+        padding: 16px 10px;
+        font-size: 10px;
+        border-bottom: 1px solid #308fef20;
+    }
+
+    .productNav a:nth-child(2) {
+        border-right: 0;
+    }
+
+    .productNav a:nth-child(n + 3) {
+        border-bottom: 0;
+    }
+
+    .catalog {
+        padding: 60px 20px;
+    }
+
+    .catalogHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .productGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+
+
+    .frameworkLogo {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logoOrbit::after,
+    .stageTrack > span {
+        animation: none;
+    }
+
+    .page :global(.animate-pulse),
+    .page :global(.animate-ping),
+    .page :global(.animate-shimmer) {
+        animation: none;
+    }
+
+    .card,
+    .primaryLink,
+    .productLink,
+    .productNav a {
+        transition: none;
+    }
+}
+
+/* # Alternate visual placement on desktop, keeping every product's text and image paired. */
+.card:nth-child(even) .preview {
+    order: 2;
+}
+
+.card:nth-child(even) .cardBody {
+    order: 1;
+}
+
+.rowEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.rowEyebrow .productNumber {
+    color: #4ec8ef;
+    border-right: 1px solid #308fef40;
+    padding-right: 12px;
+}
+
+.rowHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.productDetails {
+    border-bottom: 1px solid #308fef20;
+}
+
+.productDetails summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 0;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.productDetails summary::-webkit-details-marker {
+    display: none;
+}
+
+.detailsPlus {
+    color: #4ec8ef;
+    font-size: 16px;
+}
+
+.detailsOpen,
+.productDetails[open] .detailsClosed {
+    display: none;
+}
+
+.productDetails[open] .detailsOpen {
+    display: inline;
+}
+
+.productDetails[open] .detailsPlus {
+    transform: rotate(45deg);
+}
+
+.detailsContent {
+    padding: 14px 0 0;
+}
+
+.productDetails summary:focus-visible {
+    outline: 2px solid #4ec8ef;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1050px) {
+    .card {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 767px) {
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 30px 0;
+    }
+
+    .card .cardBody {
+        padding: 0;
+    }
+
+    .card:nth-child(even) .preview,
+    .card:nth-child(even) .cardBody {
+        order: initial;
+    }
+}
+
+/* # Preview motion is visible without hover, paused outside the viewport, and independent of text. */
+.preview {
+    animation: previewFloat 7s ease-in-out infinite;
+    animation-play-state: paused;
+    transition: box-shadow 350ms, border-color 350ms;
+}
+
+.card:nth-child(even) .preview {
+    animation-delay: -3.5s;
+}
+
+.card[data-animated="true"] .preview {
+    animation-play-state: running;
+}
+
+.card:hover .preview {
+    border-color: #4ec8ef70;
+    box-shadow: 0 18px 60px #023dbb25, 0 0 0 1px #4ec8ef0a;
+}
+
+.dashboardScanner {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.scanBeam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #4ec8efaa, transparent);
+    box-shadow: 0 -12px 30px 8px #308fef18;
+    animation: dashboardSweep 6s ease-in-out infinite;
+    animation-play-state: paused;
+    opacity: 0;
+}
+
+.scanCorner {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-top: 1px solid #4ec8ef;
+    border-right: 1px solid #4ec8ef;
+    opacity: 0.7;
+}
+
+.card[data-product="simpleads"] .scanBeam {
+    width: 1px;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    right: auto;
+    background: linear-gradient(transparent, #4ec8efaa, transparent);
+    animation-name: prospectSweep;
+}
+
+.card[data-animated="true"] .scanBeam {
+    animation-play-state: running;
+}
+
+.previewCaption {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.workflow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.workflow > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    font-size: 8px;
+    color: #94a3b8;
+    animation: workflowSignal 3.6s ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+.workflow i {
+    width: 3px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.card[data-animated="true"] .workflow > span {
+    animation-play-state: running;
+}
+
+.previewCode {
+    color: #64748b;
+    font-size: 7px;
+    white-space: nowrap;
+}
+
+@keyframes previewFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+
+}
+
+@keyframes dashboardSweep {
+    0% {
+        top: 8%;
+        opacity: 0;
+    }
+
+    15%, 75% {
+        opacity: 0.8;
+    }
+
+    90%, 100% {
+        top: 94%;
+        opacity: 0;
+    }
+
+}
+
+@keyframes prospectSweep {
+    0% {
+        left: 8%;
+        opacity: 0;
+    }
+
+    15%, 75% {
+        opacity: 0.8;
+    }
+
+    90%, 100% {
+        left: 94%;
+        opacity: 0;
+    }
+
+}
+
+@keyframes workflowSignal {
+    0%, 45%, 100% {
+        color: #64748b;
+    }
+
+    15%, 30% {
+        color: #4ec8ef;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .previewCode {
+        display: none;
+    }
+
+    .workflow {
+        gap: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preview,
+    .scanBeam,
+    .workflow > span {
+        animation: none;
+    }
+
+    .preview {
+        transition: none;
+    }
+
+    .dashboardScanner {
+        display: none;
+    }
+
+}

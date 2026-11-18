@@ -26,7 +26,7 @@ export default function Home() {
         <Mentors /> */}
         {/* <AsSeenOn /> */}
         <WhyRenoweb />
-        <Case_Studies />
+        {/* <Case_Studies /> */}
       </div>
     </div>
   );

@@ -1,0 +1,7 @@
+/* # Use the approved bright blue for this diagram without changing shared page styles. */
+.grid {
+    background-image:
+        linear-gradient(rgba(48, 143, 239, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 143, 239, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+}

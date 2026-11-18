@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import ContactModal from "./shared/ContactModal";
 
 // Magnetic Button Component for cool interactions (Retained)
-const MagneticButton = ({ children, className, onClick, href }) => {
+const MagneticButton = ({ children, className, onClick, href, ...buttonProps }) => {
     const ref = useRef(null);
     const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -29,7 +30,7 @@ const MagneticButton = ({ children, className, onClick, href }) => {
             animate={{ x: position.x, y: position.y }}
             transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
             className={`relative flex items-center justify-center cursor-pointer ${className}`}
-            onClick={onClick}
+            onClick={href ? onClick : undefined}
         >
             {children}
         </motion.div>
@@ -38,7 +39,8 @@ const MagneticButton = ({ children, className, onClick, href }) => {
     if (href) {
         return <Link href={href}>{content}</Link>;
     }
-    return content;
+    // # Use a native button so modal triggers support keyboard activation and focus restoration.
+    return <button type="button" onClick={onClick} className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4ec8ef]" {...buttonProps}>{content}</button>;
 };
 
 const textContainerVariants = {
@@ -443,6 +445,9 @@ const DataFunnel = () => {
 };
 
 const Hero = () => {
+    // # Keep the dialog mounted through its exit animation before restoring the page.
+    const [isContactOpen, setIsContactOpen] = useState(false);
+
     return (
         <div className="relative w-full min-h-[100vh] flex flex-col bg-[#191919] overflow-hidden pt-24 md:pt-32">
             
@@ -521,7 +526,7 @@ const Hero = () => {
                         transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
                         className="flex flex-col sm:flex-row gap-6 items-center"
                     >
-                        <MagneticButton href="/contact-us">
+                        <MagneticButton onClick={() => setIsContactOpen(true)} aria-haspopup="dialog" aria-expanded={isContactOpen}>
                             <div className="group relative px-8 py-4 bg-[#4460ef] text-white font-semibold rounded-full overflow-hidden transition-all hover:scale-105 shadow-[0_0_20px_rgba(68,96,239,0.3)] hover:shadow-[0_0_40px_rgba(68,96,239,0.7)]">
                                 <span className="relative z-10">Start Your Project</span>
                             </div>
@@ -546,6 +551,9 @@ const Hero = () => {
                 <DataFunnel />
             </div>
 
+            <AnimatePresence>
+                {isContactOpen && <ContactModal key="project-contact" onClose={() => setIsContactOpen(false)} />}
+            </AnimatePresence>
         </div>
     );
 };

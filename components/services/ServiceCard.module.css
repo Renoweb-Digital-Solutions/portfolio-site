@@ -1,0 +1,207 @@
+﻿/* # Scoped card styling carries the hero's blue palette into the service catalog. */
+.card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 30px;
+    border: 1px solid #308fef2b;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #101c2b 0%, #090f19 48%, #070c13 100%);
+    box-shadow: inset 0 1px 0 #ffffff06, 0 12px 36px #00000020;
+    transition: border-color 300ms, box-shadow 300ms, translate 300ms;
+}
+
+.card:hover {
+    translate: 0 -5px;
+    border-color: #4ec8ef66;
+    box-shadow: inset 0 1px 0 #4ec8ef20, 0 18px 50px #023dbb18;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, #4ec8ef90, #308fef30, transparent);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 230px;
+    height: 230px;
+    top: -150px;
+    right: -40px;
+    background: #308fef18;
+    filter: blur(45px);
+    transition: background 300ms;
+    pointer-events: none;
+}
+
+.card:hover::after {
+    background: #308fef35;
+}
+
+.featured {
+    padding: 36px;
+}
+
+.header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: 1px solid #4ec8ef35;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #308fef20, #4ec8ef08);
+    box-shadow: inset 0 1px 0 #ffffff0c;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.index {
+    color: #5f7691;
+    font: 10px monospace;
+    letter-spacing: 0.12em;
+}
+
+.category {
+    color: #4ec8ef;
+    font: 9px monospace;
+    letter-spacing: 0.12em;
+}
+
+/* # Each service gets a distinct, decorative line drawing instead of repeated icon badges. */
+.artwork {
+    position: absolute;
+    width: 150px;
+    height: 100px;
+    top: 2px;
+    right: -22px;
+    color: #308fef;
+    opacity: 0.22;
+    pointer-events: none;
+    transition: opacity 400ms, transform 400ms;
+    z-index: -1;
+}
+
+.card:hover .artwork {
+    opacity: 0.48;
+    transform: translate(-4px, 3px);
+}
+
+.title {
+    position: relative;
+    color: #f1f6fc;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    margin-bottom: 10px;
+}
+
+.featured .title {
+    font-size: 30px;
+}
+
+.outcome {
+    color: #4ec8ef;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #91a2b8;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.body {
+    position: relative;
+    flex: 1;
+}
+
+.content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* # Capability labels add a useful visual rhythm without suggesting a nonexistent card link. */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 22px;
+    margin-top: 26px;
+    border-top: 1px solid #308fef20;
+}
+
+.tag {
+    color: #91a9c3;
+    font-size: 10px;
+    padding: 5px 9px;
+    border: 1px solid #308fef1c;
+    border-radius: 5px;
+    background: #308fef06;
+    transition: border-color 300ms, color 300ms;
+}
+
+.card:hover .tag {
+    border-color: #308fef40;
+    color: #c2d9ef;
+}
+
+@media (max-width: 640px) {
+    .card,
+    .featured {
+        padding: 26px;
+    }
+
+    .featured .title {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .artwork,
+    .card::after,
+    .tag {
+        transition: none;
+    }
+
+    .card:hover {
+        translate: none;
+    }
+
+    .card:hover .artwork {
+        transform: none;
+    }
+}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Button from './shared/Button'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -50,10 +50,18 @@ const MobileDropdownItem = ({ title, subtitle, iconPath, href, onClick }) => {
     return <div onClick={onClick} className={className}>{content}</div>;
 };
 
+// # Product navigation uses existing destinations: platform listings, industry case studies, and resources.
+const productNavigation = [
+    { label: 'Platforms', href: '/products#platforms' },
+    { label: 'Industries', href: '/case-studies' },
+    { label: 'Resources', href: '/resources' },
+];
+
 const Navbar = () => {
     const isMobile = useMobileView()
     const pathname = usePathname()
     const isServicesPage = pathname === '/services'
+    const isProductsPage = pathname === '/products'
     
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isResourcesOpen, setIsResourcesOpen] = useState(false)
@@ -65,6 +73,20 @@ const Navbar = () => {
     const [isStagesOpen, setIsStagesOpen] = useState(false)
     
     const [isContactDrawerOpen, setIsContactDrawerOpen] = useState(false)
+    const [isScrolled, setIsScrolled] = useState(false)
+
+    // # Keep the full navbar at the top; inset its edges once the page scrolls.
+    useEffect(() => {
+        const updateScrollState = () => {
+            setIsScrolled(window.scrollY > 40)
+        }
+
+        // # Handle restored scroll positions and release the listener on unmount.
+        updateScrollState()
+        window.addEventListener('scroll', updateScrollState, { passive: true })
+
+        return () => window.removeEventListener('scroll', updateScrollState)
+    }, [])
 
     return (
         <>
@@ -72,7 +94,7 @@ const Navbar = () => {
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: isMobile ? 0 : 0.4, ease: "easeOut" }}
-                className="bg-[#1D1A1A]/80 backdrop-blur-xl text-white md:rounded-lg md:border-4 md:border-[#3877F0]/20 w-auto h-18 lg:w-[98%] md:mx-5 md:my-5 flex items-center justify-between px-4 md:px-0 fixed top-0 left-0 right-0 z-50"
+                className={`bg-[#1D1A1A]/80 backdrop-blur-xl text-white md:rounded-lg md:border-4 md:border-[#3877F0]/20 w-auto h-18 md:my-5 flex items-center justify-between px-4 md:px-0 fixed top-0 left-0 right-0 z-50 transition-[width,margin] duration-300 ease-out motion-reduce:transition-none ${isScrolled ? 'md:mx-[6%] lg:w-[88%]' : 'md:mx-5 lg:w-[98%]'}`}
             >
                 {/* Logo */}
                 <Link href="/">
@@ -81,7 +103,14 @@ const Navbar = () => {
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center space-x-8 lg:space-x-12">
-                    {isServicesPage ? (
+                    {/* # Keep desktop and mobile product labels and destinations in sync. */}
+                    {isProductsPage ? (
+                        productNavigation.map((item) => (
+                            <Link key={item.label} href={item.href} className="font-medium transition-colors hover:text-[#308fef] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4ec8ef]">
+                                {item.label}
+                            </Link>
+                        ))
+                    ) : isServicesPage ? (
                         <>
                             <div className="relative" onMouseEnter={() => setIsPillarsOpen(true)} onMouseLeave={() => setIsPillarsOpen(false)}>
                                 <div className="cursor-pointer hover:text-[#3877F0] transition flex items-center gap-1 font-medium">Pillars</div>
@@ -212,12 +241,12 @@ const Navbar = () => {
                         </>
                     )}
 
-                    <Link href="/Recap2025" className="relative group mr-2">
+                    {!isProductsPage && <Link href="/Recap2025" className="relative group mr-2">
                         <span className="absolute -inset-[1px] rounded-full bg-gradient-to-r from-[#3877F0] via-[#5B8CFF] to-[#3877F0] opacity-40 blur-md group-hover:opacity-70 transition"></span>
                         <span className="relative px-5 py-2 rounded-full bg-[#0F0F0F] border border-[#3877F0]/40 text-sm font-medium text-white tracking-wide group-hover:border-[#3877F0] transition">
                             Recap ✨
                         </span>
-                    </Link>
+                    </Link>}
                 </div>
 
                 {/* Desktop CTA */}
@@ -253,7 +282,13 @@ const Navbar = () => {
                         transition={{ duration: 0.3 }}
                         className="md:hidden fixed top-[70px] left-0 right-0 bg-[#1D1A1A]/90 backdrop-blur-xl z-40 text-white overflow-y-auto max-h-[calc(100vh-70px)]"
                     >
-                        {isServicesPage ? (
+                        {isProductsPage ? (
+                            productNavigation.map((item) => (
+                                <Link key={item.label} href={item.href} onClick={() => setIsMenuOpen(false)} className="block px-6 py-4 font-medium transition-colors hover:text-[#308fef] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4ec8ef]">
+                                    {item.label}
+                                </Link>
+                            ))
+                        ) : isServicesPage ? (
                             <>
                                 <div className="px-6 py-4">
                                     <div className="flex justify-between items-center hover:text-[#3877F0]">
@@ -382,14 +417,14 @@ const Navbar = () => {
                                 </Link>
                             )}
                         </div>
-                        <Link href="/Recap2025" onClick={() => setIsMenuOpen(false)} className="block mx-6 my-3 pb-6">
+                        {!isProductsPage && <Link href="/Recap2025" onClick={() => setIsMenuOpen(false)} className="block mx-6 my-3 pb-6">
                             <div className="relative group px-3">
                                 <div className="absolute -inset-[1px] rounded-xl bg-gradient-to-r from-[#3877F0] to-[#5B8CFF] opacity-40 blur-md"></div>
                                 <div className="relative px-4 py-3 rounded-xl bg-[#0F0F0F] border border-[#3877F0]/40 text-center text-white font-medium">
                                     ✨ Recap 2025
                                 </div>
                             </div>
-                        </Link>
+                        </Link>}
 
                     </motion.div>
                 )}

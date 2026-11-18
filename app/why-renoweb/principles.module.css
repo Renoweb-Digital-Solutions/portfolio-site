@@ -1,0 +1,101 @@
+/* # Use the supplied brand palette for accents and surfaces, with white opacity for neutral text. */
+.page {
+    /* # Match the darker home section across page surfaces, panels, and nodes. */
+    --accent: 78, 200, 239;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: #0a0a0f;
+    padding: 150px 28px 100px;
+}
+.ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 65% 620px at 50% 0, rgba(2, 61, 187, .08), transparent), radial-gradient(rgba(78, 200, 239, .035) 1px, transparent 1px);
+    background-size: auto, 28px 28px;
+    mask-image: linear-gradient(#000, #0004 25%, #0002 80%, #000);
+}
+.hero { max-width: 1120px; margin: auto; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 20px; border: 1px solid rgba(78, 200, 239, .2); border-radius: 999px; background: rgba(78, 200, 239, .1); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1em; color: #4ec8ef; }
+.eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #4ec8ef; box-shadow: 0 0 14px #4ec8ef90; }
+.hero h1 { font-size: clamp(42px, 5.5vw, 72px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; margin: 28px 0; }
+.hero h1 > span { background: linear-gradient(to right, #4ec8ef, #308fef, #4460ef); background-clip: text; color: transparent; }
+.intro { margin: 0 0 16px; font-size: 24px; line-height: 1.5; font-weight: 500; }
+.heroCopy { max-width: 720px; margin: auto; font-size: 20px; line-height: 1.75; color: rgba(255, 255, 255, .65); }
+.chapterNav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 38px 0 60px; }
+.chapterNav a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 18px; background: rgba(68, 96, 239, .08); border: 1px solid rgba(68, 96, 239, .25); border-radius: 8px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .85); transition: border-color .2s, background .2s; }
+.chapterNav a span { color: #4ec8ef; font-size: 14px; }
+.chapterNav a:hover { background: rgba(68, 96, 239, .2); border-color: #308fef; }
+.root { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 72px; position: relative; }
+.root > svg { box-sizing: content-box; padding: 17px; width: 32px; height: 32px; color: #4ec8ef; border-radius: 16px; background: linear-gradient(135deg, rgba(68, 96, 239, .15), rgba(78, 200, 239, .1)), #0a0a0f; border: 1px solid #4ec8ef55; box-shadow: 0 0 60px #308fef19; }
+.root > span { font-size: 14px; line-height: 20px; letter-spacing: .1em; color: rgba(255, 255, 255, .65); background: #0a0a0f; z-index: 1; padding: 6px 12px; }
+.root::after { content: ''; position: absolute; width: 1px; background: linear-gradient(#4ec8ef80, #308fef40); top: 69px; bottom: 0; left: 50%; }
+
+/* # Each chapter branches from a single trunk into three principles; pulses follow the SVG paths. */
+.tree { position: relative; max-width: 1180px; margin: auto; }
+.tree::before { content: ''; position: absolute; top: 0; bottom: -65px; left: 50%; width: 1px; background: linear-gradient(#308fef40, #308fef20 90%, #4ec8ef80); z-index: -1; }
+.chapter { position: relative; scroll-margin-top: 110px; padding-bottom: 84px; }
+.chapterHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: max-content; margin: auto; padding: 20px 28px; background: #0a0a0f; border: 1px solid rgba(var(--accent), .35); border-radius: 16px; }
+.chapterIndex { color: #4ec8ef; font-size: 16px; line-height: 24px; font-weight: 600; }
+.chapterHeading h2 { font-size: 24px; line-height: 1.35; font-weight: 700; }
+.chapterHeading p { flex-basis: 100%; text-align: center; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .65); }
+.branches { display: block; width: 100%; height: 72px; overflow: visible; }
+.branchLine { stroke: rgba(var(--accent), .23); stroke-width: 1; }
+.branchPulse { stroke: rgb(var(--accent)); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: .045 .955; animation: signal 5.5s linear infinite; filter: drop-shadow(0 0 4px rgba(var(--accent), .7)); }
+@keyframes signal { from { stroke-dashoffset: 1; opacity: 0; } 12%, 82% { opacity: .9; } to { stroke-dashoffset: 0; opacity: 0; } }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.card { position: relative; display: flex; flex-direction: column; padding: 32px; border: 1px solid #ffffff1a; border-radius: 24px; background: linear-gradient(135deg, rgba(var(--accent), .05), transparent 65%), #0a0a0f; transition: border-color .3s, box-shadow .3s; }
+.card:hover { border-color: #4460ef80; box-shadow: 0 0 40px #4460ef1a; }
+.connection { position: absolute; top: -4px; left: calc(50% - 4px); width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 12px rgba(var(--accent), .5); }
+.cardTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; color: #4ec8ef; background: linear-gradient(135deg, #4460ef26, #4ec8ef26); border: 1px solid #4460ef33; }
+.icon svg { width: 28px; height: 28px; stroke-width: 1.5; }
+.number { font-size: 30px; line-height: 1; font-weight: 600; color: #4ec8efa6; }
+.card h3 { font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -.02em; margin: 0 0 20px; }
+.card > p { font-size: 16px; line-height: 1.8; color: rgba(255, 255, 255, .65); margin: 0 0 28px; }
+.cardFoot { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid #ffffff1a; font-size: 12px; line-height: 18px; letter-spacing: .06em; color: rgba(255, 255, 255, .55); }
+.cardFoot > span { color: #4ec8ef; }
+
+/* # Match the Services CTA panel; its heading and button reuse the same Tailwind classes. */
+.finalCta { position: relative; max-width: 896px; margin: 64px auto 0; border: 1px solid #308fef66; border-radius: 24px; padding: 48px; text-align: center; background: linear-gradient(to right, #4ec8ef33, #308fef33, #4460ef33); }
+.endNode { position: absolute; top: -23px; left: calc(50% - 23px); display: grid; place-items: center; width: 46px; height: 46px; background: #0a0a0f; border: 1px solid #4ec8ef66; border-radius: 50%; color: #4ec8ef; box-shadow: 0 0 24px #4ec8ef18; }
+.endNode svg { width: 22px; height: 22px; }
+.secondaryLink { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 24px auto 0; color: rgba(255, 255, 255, .75); font-size: 16px; line-height: 24px; }
+.secondaryLink svg { width: 20px; height: 20px; flex-shrink: 0; }
+.secondaryLink:hover { color: #4ec8ef; }
+.page a:focus-visible { outline: 2px solid #4ec8ef; outline-offset: 5px; border-radius: 7px; }
+
+/* # Switch to the left rail before the larger type becomes cramped in three columns. */
+/* # Preserve readable body text and full-size controls across phones and tablets. */
+@media (max-width: 1023px) {
+    .page { padding: 118px 20px 65px; }
+    .hero h1 { font-size: clamp(36px, 7.5vw, 57px); }
+    .intro { font-size: 20px; }
+    .heroCopy { font-size: 18px; max-width: 440px; }
+    .chapterNav { margin: 28px 0 42px; gap: 6px; }
+    .chapterNav a { padding: 10px 14px; gap: 8px; }
+    .root { padding-bottom: 46px; }
+    .root::after { bottom: 20px; }
+    .tree::before { left: 7px; bottom: 0; }
+    .chapter { padding: 0 0 42px 30px; }
+    .chapterHeading { justify-content: flex-start; margin: 0 0 24px; padding: 15px 18px; max-width: none; }
+    .chapterHeading::before { content: ''; position: absolute; left: 7px; top: 32px; width: 23px; height: 1px; background: rgba(var(--accent), .4); }
+    .chapterHeading h2 { font-size: 22px; }
+    .chapterHeading p { text-align: left; }
+    .branches { display: none; }
+    .cards { grid-template-columns: 1fr; gap: 16px; }
+    .card { min-height: auto; padding: 23px; }
+    .card::before { content: ''; position: absolute; top: 38px; left: -24px; width: 23px; height: 1px; background: rgba(var(--accent), .35); }
+    .connection { left: -28px; top: 35px; width: 7px; height: 7px; }
+    .cardTop { margin-bottom: 18px; }
+    .card h3 { font-size: 22px; }
+    .finalCta { margin-top: 25px; padding: 48px 24px 32px; }
+}
+/* # Honor reduced motion while retaining the static connections and visible chapter navigation. */
+@media (prefers-reduced-motion: reduce) {
+    .branchPulse { animation: none; opacity: 0; }
+    .page a, .card { transition: none; }
+}

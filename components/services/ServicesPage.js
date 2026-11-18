@@ -3,12 +3,15 @@
 import React, { useRef, useState, useEffect, lazy, Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion, useInView, useScroll, useTransform, useMotionValue, animate } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform, useMotionValue, animate, useReducedMotion } from 'framer-motion'
 import { services } from '@/components/data/Services'
 import useMobileView from '@/components/shared/useMobileView'
 
 import FunnelJourneyDiagram from './FunnelJourneyDiagram'
 import MessageFlowDiagram from './MessageFlowDiagram'
+import LinkedInNetworkDiagram from './LinkedInNetworkDiagram'
+import heroStyles from './ServicesHero.module.css'
+import cardStyles from './ServiceCard.module.css'
 
 /* ─── Animation Variants ─── */
 const fadeUp = {
@@ -248,43 +251,56 @@ export default function ServicesPage() {
             {/* ════════════════════════════════════════════════
                 SECTION 1: HERO
             ════════════════════════════════════════════════ */}
-            <section className="pt-32 pb-20 px-6 relative z-10">
-                <div className="max-w-7xl mx-auto">
-                    <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-4">
-                        {/* Left: Text Content */}
-                        <AnimatedSection className="flex-1 text-center lg:text-left">
-                            <motion.div variants={fadeUp} className="inline-block mb-6 relative">
-                                <div className="absolute inset-0 bg-[#4460ef]/20 blur-xl animate-pulse" />
-                                <span className="relative px-6 py-2 bg-[#4460ef]/20 text-[#4ec8ef] rounded-full text-sm font-medium border border-[#4460ef]/30 tracking-widest uppercase">
-                                    What We Do
-                                </span>
+            <section className={heroStyles.hero} aria-labelledby="services-hero-title">
+                {/* # A shared orbital canvas unites the copy and the existing animated workflow. */}
+                <div className={heroStyles.orbit} aria-hidden="true" />
+                <div className={heroStyles.heroInner}>
+                    <div className={heroStyles.heroGrid}>
+                        <AnimatedSection className={heroStyles.heroCopy}>
+                            <motion.div variants={fadeUp} className={heroStyles.eyebrow}>
+                                Renoweb / Our Services
                             </motion.div>
-                            <motion.h1 variants={fadeUp} custom={1} className="text-5xl md:text-7xl font-black mb-6 leading-tight">
-                                Our{' '}
-                                <span className="bg-gradient-to-r from-[#4ec8ef] via-[#308fef] to-[#4460ef] bg-clip-text text-transparent">
-                                    Services
-                                </span>
+                            <motion.h1
+                                id="services-hero-title"
+                                variants={fadeUp}
+                                custom={1}
+                                className={heroStyles.title}
+                            >
+                                Our services.
+                                <span>Your advantage.</span>
                             </motion.h1>
-                            <motion.p variants={fadeUp} custom={2} className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                                End-to-end digital growth solutions — from strategy to execution — designed to build your brand, drive leads, and scale revenue sustainably.
+                            <motion.p variants={fadeUp} custom={2} className={heroStyles.description}>
+                                End-to-end digital growth, from strategy to execution.
+                                We connect brand, technology, and marketing to build your
+                                presence, drive leads, and move your business forward.
                             </motion.p>
-                            <motion.div variants={fadeUp} custom={3}>
-                                <Link
-                                    href="/contact-us"
-                                    className="inline-flex items-center gap-2 bg-[#4460ef] hover:bg-[#308fef] text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 group"
-                                >
-                                    Get Started
-                                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
+                            <motion.div variants={fadeUp} custom={3} className={heroStyles.actions}>
+                                <Link href="/contact-us" className={heroStyles.primaryLink}>
+                                    Build with us <span aria-hidden="true">&#8599;</span>
                                 </Link>
+                                <a href="#services-ecosystem" className={heroStyles.secondaryLink}>
+                                    Explore our services <span aria-hidden="true">&#8595;</span>
+                                </a>
                             </motion.div>
                         </AnimatedSection>
 
-                        {/* Right: Custom Diagram */}
-                        <motion.div variants={scaleIn} className="w-full lg:w-7/12 mt-12 lg:mt-0">
+                        {/* # The responsive diagram stays in the hero, integrated into its background. */}
+                        <div className={heroStyles.visual}>
+                            <div className={heroStyles.visualLabel} aria-hidden="true">
+                                <span>RENOWEB / CONNECTED SYSTEMS</span>
+                                <span>01 / 04</span>
+                            </div>
                             <MessageFlowDiagram />
-                        </motion.div>
+                        </div>
+                    </div>
+                    <div className={heroStyles.heroFoot}>
+                        <span className={heroStyles.footLabel}>BUILT TO WORK TOGETHER</span>
+                        <div className={heroStyles.disciplines}>
+                            <span>Strategy</span>
+                            <span>Brand</span>
+                            <span>Technology</span>
+                            <span>Growth</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -292,7 +308,7 @@ export default function ServicesPage() {
             {/* ════════════════════════════════════════════════
                 SECTION 2: ASYMMETRIC BENTO GRID
             ════════════════════════════════════════════════ */}
-            <section className="py-20 px-6 relative z-10">
+            <section id="services-ecosystem" className="py-20 px-6 relative z-10 scroll-mt-28">
                 <AnimatedSection className="max-w-7xl mx-auto">
                     <motion.div variants={fadeUp} className="text-center mb-16">
                         <div className="inline-block mb-5">
@@ -456,58 +472,12 @@ export default function ServicesPage() {
                             </motion.div>
                         </div>
 
-                        {/* Visual accent */}
-                        <motion.div variants={scaleIn} className="flex-1 order-1 lg:order-2 flex items-center justify-center">
-                            <div className="relative w-full max-w-md aspect-square">
-                                {/* Network node animation */}
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <div className="relative w-64 h-64">
-                                        {/* Center node */}
-                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-[#4ec8ef]/30 to-[#308fef]/30 border border-[#4ec8ef]/40 flex items-center justify-center z-10">
-                                            <Image src="/service_logos/LINKEDIN_OS.png" width={32} height={32} alt="" className="object-contain" />
-                                        </div>
-                                        {/* Orbiting nodes */}
-                                        {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-                                            <motion.div
-                                                key={i}
-                                                className="absolute top-1/2 left-1/2 w-3 h-3 rounded-full bg-[#4ec8ef]/60"
-                                                style={{
-                                                    transform: `translate(-50%, -50%) rotate(${deg}deg) translateX(100px)`,
-                                                }}
-                                                animate={{
-                                                    opacity: [0.3, 0.8, 0.3],
-                                                    scale: [0.8, 1.2, 0.8],
-                                                }}
-                                                transition={{
-                                                    duration: 3,
-                                                    repeat: Infinity,
-                                                    delay: i * 0.5,
-                                                    ease: "easeInOut",
-                                                }}
-                                            />
-                                        ))}
-                                        {/* Connecting lines */}
-                                        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 256 256">
-                                            {[0, 60, 120, 180, 240, 300].map((deg, i) => {
-                                                const rad = (deg * Math.PI) / 180
-                                                const x2 = (128 + 100 * Math.cos(rad)).toFixed(3)
-                                                const y2 = (128 + 100 * Math.sin(rad)).toFixed(3)
-                                                return (
-                                                    <line
-                                                        key={i}
-                                                        x1="128" y1="128"
-                                                        x2={x2} y2={y2}
-                                                        stroke="rgba(78,200,239,0.15)"
-                                                        strokeWidth="1"
-                                                    />
-                                                )
-                                            })}
-                                        </svg>
-                                        {/* Ambient glow */}
-                                        <div className="absolute inset-0 rounded-full bg-[#308fef]/10 blur-3xl" />
-                                    </div>
-                                </div>
-                            </div>
+                        {/* # The network owns its SVG positions and animates only while visible. */}
+                        <motion.div
+                            variants={scaleIn}
+                            className="flex-1 order-1 lg:order-2 w-full flex items-center justify-center"
+                        >
+                            <LinkedInNetworkDiagram />
                         </motion.div>
                     </AnimatedSection>
 
@@ -524,7 +494,7 @@ export default function ServicesPage() {
                             </motion.div>
 
                             <motion.div variants={fadeUp} custom={0.5} className="mb-6">
-                                <div className="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-4" style={{ boxShadow: '0 0 30px rgba(59,130,246,0.12)' }}>
+                                <div className="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-4" style={{ boxShadow: '0 0 30px rgba(48,143,239,0.12)' }}>
                                     <Image src="/service_logos/Perf_OS.png" width={40} height={40} alt="Performance OS logo" className="object-contain" />
                                 </div>
                             </motion.div>
@@ -587,14 +557,18 @@ export default function ServicesPage() {
                         </p>
                     </motion.div>
 
-                    <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    {/* # Four frameworks form equal 2-by-2 tracks; mobile keeps a single readable column. */}
+                    <motion.div
+                        variants={staggerContainer}
+                        className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-6 md:gap-8 max-w-6xl mx-auto"
+                    >
                         {/* Renoweb Prism Card */}
-                        <Link href="/services/frameworks/renoweb-prism" className="group relative block">
+                        <Link href="/services/frameworks/renoweb-prism" className="group relative block h-full">
                             <div className="absolute inset-0 bg-gradient-to-r from-[#4460ef]/0 via-[#4ec8ef]/0 to-[#4460ef]/0 group-hover:from-[#4460ef]/10 group-hover:via-[#4ec8ef]/10 group-hover:to-[#4460ef]/10 blur-2xl transition-all duration-500 rounded-3xl" />
                             <motion.div
                                 variants={fadeUp}
                                 whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                                className="relative bg-gray-900/50 border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#4460ef]/50 hover:shadow-[0_0_40px_rgba(68,96,239,0.1)]"
+                                className="relative h-full bg-gradient-to-br from-[#101c2b] via-[#090f19] to-[#070c13] border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#4460ef]/50 hover:shadow-[0_0_40px_rgba(68,96,239,0.1)]"
                             >
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#4460ef]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                                 <div className="relative z-10">
@@ -611,11 +585,11 @@ export default function ServicesPage() {
                                             </svg>
                                         </div>
                                     </div>
-                                    <h3 className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#4ec8ef] group-hover:to-white transition-all duration-500 mb-2">
+                                    <h3 className="text-2xl md:text-3xl md:min-h-[72px] lg:min-h-0 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#4ec8ef] group-hover:to-white transition-all duration-500 mb-2">
                                         Renoweb Prism
                                     </h3>
                                     <div className="w-10 h-1 bg-gradient-to-r from-[#4ec8ef] to-[#308fef] rounded-full mb-4 opacity-50 group-hover:opacity-100 group-hover:w-16 transition-all duration-500" />
-                                    <p className="text-sm text-[#4ec8ef]/60 uppercase tracking-widest mb-3 font-medium">Ultimate Founder-Voice Content Creator</p>
+                                    <p className="text-sm text-[#4ec8ef]/60 uppercase tracking-widest mb-3 font-medium md:min-h-[40px]">Ultimate Founder-Voice Content Creator</p>
                                     <p className="text-base text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                                         A raw-moment capture and conversion system that turns lived moments into publishable posts using a repeatable Story Arc — without losing your authentic voice.
                                     </p>
@@ -624,13 +598,13 @@ export default function ServicesPage() {
                         </Link>
 
                         {/* Renoweb Waterfall OS Card */}
-                        <Link href="/services/frameworks/renoweb-waterfall" className="group relative block">
+                        <Link href="/services/frameworks/renoweb-waterfall" className="group relative block h-full">
                             <div className="absolute inset-0 bg-gradient-to-r from-[#4ec8ef]/0 via-[#308fef]/0 to-[#4ec8ef]/0 group-hover:from-[#4ec8ef]/10 group-hover:via-[#308fef]/10 group-hover:to-[#4ec8ef]/10 blur-2xl transition-all duration-500 rounded-3xl" />
                             <motion.div
                                 variants={fadeUp}
                                 custom={0.5}
                                 whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                                className="relative bg-gray-900/50 border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#308fef]/50 hover:shadow-[0_0_40px_rgba(48,143,239,0.1)]"
+                                className="relative h-full bg-gradient-to-br from-[#101c2b] via-[#090f19] to-[#070c13] border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#308fef]/50 hover:shadow-[0_0_40px_rgba(48,143,239,0.1)]"
                             >
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#308fef]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                                 <div className="relative z-10">
@@ -646,11 +620,11 @@ export default function ServicesPage() {
                                             </svg>
                                         </div>
                                     </div>
-                                    <h3 className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#4ec8ef] group-hover:to-white transition-all duration-500 mb-2">
+                                    <h3 className="text-2xl md:text-3xl md:min-h-[72px] lg:min-h-0 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#4ec8ef] group-hover:to-white transition-all duration-500 mb-2">
                                         Waterfall OS
                                     </h3>
                                     <div className="w-10 h-1 bg-gradient-to-r from-[#4ec8ef] to-[#308fef] rounded-full mb-4 opacity-50 group-hover:opacity-100 group-hover:w-16 transition-all duration-500" />
-                                    <p className="text-sm text-[#4ec8ef]/60 uppercase tracking-widest mb-3 font-medium">Proprietary Repurposing Engine</p>
+                                    <p className="text-sm text-[#4ec8ef]/60 uppercase tracking-widest mb-3 font-medium md:min-h-[40px]">Proprietary Repurposing Engine</p>
                                     <p className="text-base text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                                         A structured system that takes one core piece of source content and cascades it into 30 distinct content expressions.
                                     </p>
@@ -659,13 +633,13 @@ export default function ServicesPage() {
                         </Link>
 
                         {/* Renoweb Brand Blueprint Card */}
-                        <Link href="/services/frameworks/renoweb-blueprint" className="group relative block">
+                        <Link href="/services/frameworks/renoweb-blueprint" className="group relative block h-full">
                             <div className="absolute inset-0 bg-gradient-to-r from-[#308fef]/0 via-[#023dbb]/0 to-[#308fef]/0 group-hover:from-[#308fef]/10 group-hover:via-[#023dbb]/10 group-hover:to-[#308fef]/10 blur-2xl transition-all duration-500 rounded-3xl" />
                             <motion.div
                                 variants={fadeUp}
                                 custom={0.8}
                                 whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                                className="relative bg-gray-900/50 border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#023dbb]/50 hover:shadow-[0_0_40px_rgba(2,61,187,0.1)]"
+                                className="relative h-full bg-gradient-to-br from-[#101c2b] via-[#090f19] to-[#070c13] border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#023dbb]/50 hover:shadow-[0_0_40px_rgba(2,61,187,0.1)]"
                             >
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#023dbb]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                                 <div className="relative z-10">
@@ -681,11 +655,11 @@ export default function ServicesPage() {
                                             </svg>
                                         </div>
                                     </div>
-                                    <h3 className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#308fef] group-hover:to-white transition-all duration-500 mb-2">
+                                    <h3 className="text-2xl md:text-3xl md:min-h-[72px] lg:min-h-0 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#308fef] group-hover:to-white transition-all duration-500 mb-2">
                                         Brand Blueprint
                                     </h3>
                                     <div className="w-10 h-1 bg-gradient-to-r from-[#308fef] to-[#023dbb] rounded-full mb-4 opacity-50 group-hover:opacity-100 group-hover:w-16 transition-all duration-500" />
-                                    <p className="text-sm text-[#308fef]/60 uppercase tracking-widest mb-3 font-medium">The Comprehensive Brand Map</p>
+                                    <p className="text-sm text-[#308fef]/60 uppercase tracking-widest mb-3 font-medium md:min-h-[40px]">The Comprehensive Brand Map</p>
                                     <p className="text-base text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                                         A structured diagnostic that documents your brand's foundation before a single piece of copy or creative is built.
                                     </p>
@@ -694,13 +668,13 @@ export default function ServicesPage() {
                         </Link>
 
                         {/* Quantum Accelerator Card */}
-                        <Link href="/products/quantum-accelerator" className="group relative block">
+                        <Link href="/products/quantum-accelerator" className="group relative block h-full">
                             <div className="absolute inset-0 bg-gradient-to-r from-[#023dbb]/0 via-[#308fef]/0 to-[#023dbb]/0 group-hover:from-[#023dbb]/10 group-hover:via-[#308fef]/10 group-hover:to-[#023dbb]/10 blur-2xl transition-all duration-500 rounded-3xl" />
                             <motion.div
                                 variants={fadeUp}
                                 custom={1}
                                 whileHover={{ y: -6, transition: { duration: 0.3 } }}
-                                className="relative bg-gray-900/50 border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#308fef]/50 hover:shadow-[0_0_40px_rgba(48,143,239,0.1)]"
+                                className="relative h-full bg-gradient-to-br from-[#101c2b] via-[#090f19] to-[#070c13] border border-gray-800 rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 hover:border-[#308fef]/50 hover:shadow-[0_0_40px_rgba(48,143,239,0.1)]"
                             >
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#308fef]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                                 <div className="relative z-10">
@@ -716,11 +690,11 @@ export default function ServicesPage() {
                                             </svg>
                                         </div>
                                     </div>
-                                    <h3 className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#308fef] group-hover:to-white transition-all duration-500 mb-2">
+                                    <h3 className="text-2xl md:text-3xl md:min-h-[72px] lg:min-h-0 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#308fef] group-hover:to-white transition-all duration-500 mb-2">
                                         Quantum Accelerator
                                     </h3>
                                     <div className="w-10 h-1 bg-gradient-to-r from-[#308fef] to-[#4460ef] rounded-full mb-4 opacity-50 group-hover:opacity-100 group-hover:w-16 transition-all duration-500" />
-                                    <p className="text-sm text-[#308fef]/60 uppercase tracking-widest mb-3 font-medium">High-Velocity Growth</p>
+                                    <p className="text-sm text-[#308fef]/60 uppercase tracking-widest mb-3 font-medium md:min-h-[40px]">High-Velocity Growth</p>
                                     <p className="text-base text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                                         A cutting-edge program designed to catapult your success — converging strategy, technology, and innovation into exponential growth.
                                     </p>
@@ -893,72 +867,129 @@ export default function ServicesPage() {
 /* ═══════════════════════════════════════
    SERVICE CARD COMPONENT
    ═══════════════════════════════════════ */
-function ServiceCard({ service, size, index }) {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true, amount: 0.2 })
+// # Presentation metadata is keyed by the shared service IDs; catalog descriptions stay authoritative.
+const servicePresentation = {
+    linkedin: {
+        outcome: 'Turn expertise into influence.',
+        category: 'AUTHORITY',
+        tags: ['Personal brand', 'Thought leadership', 'Inbound leads'],
+        artwork: 'M15 70h25V45h25V25h25V10h35 M30 85h90 M45 65l20-20 20 9 35-35',
+    },
+    performance: {
+        outcome: 'Make every touchpoint work harder.',
+        category: 'ACQUISITION',
+        tags: ['Sales funnels', 'Paid campaigns', 'Conversion'],
+        artwork: 'M15 20h120l-25 25H40z M45 55h60l-15 20H60z M65 85h20 M10 8h130',
+    },
+    dev: {
+        outcome: 'Engineer your next competitive edge.',
+        category: 'ENGINEERING',
+        tags: ['Web & apps', 'Digital infrastructure'],
+        artwork: 'M50 25 25 50l25 25 M100 25l25 25-25 25 M85 12 65 88 M10 5h130v90H10z',
+    },
+    organic: {
+        outcome: 'Build momentum that lasts.',
+        category: 'DISCOVERY',
+        tags: ['Organic strategy', 'Sustainable growth'],
+        artwork: 'M20 85C20 20 90 15 130 15c0 60-40 75-75 60 M20 85 110 30 M50 62V38 M74 46h28',
+    },
+    smm: {
+        outcome: 'Create a presence people connect with.',
+        category: 'ENGAGEMENT',
+        tags: ['Social strategy', 'Brand presence'],
+        artwork: 'M15 15h85v50H50L30 82V65H15z M110 32h25v48h-20l-15 14V80H80 M30 32h55 M30 46h35',
+    },
+    branding: {
+        outcome: 'Make your brand unmistakably yours.',
+        category: 'IDENTITY',
+        tags: ['Brand identity', 'Positioning'],
+        artwork: 'M75 8 135 50 75 92 15 50z M75 25l36 25-36 25-36-25z M75 8v84 M15 50h120',
+    },
+    leadgen: {
+        outcome: 'Start the conversations that convert.',
+        category: 'PIPELINE',
+        tags: ['Prospect targeting', 'Lead generation'],
+        artwork: 'M12 25h32v50H12z M58 12h34v76H58z M106 25h32v50h-32z M44 50h14 M92 50h14 M20 40h16 M66 28h18 M114 40h16',
+    },
+    community: {
+        outcome: 'Turn your audience into advocates.',
+        category: 'CONNECTION',
+        tags: ['Community building', 'Brand loyalty'],
+        artwork: 'M75 15 120 40v40H30V40z M30 40h90 M75 15v65 M30 80l45-40 45 40 M20 25h20 M110 25h20',
+    },
+};
 
-    const isLarge = size === 'large'
+function ServiceCard({ service, size, index }) {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, amount: 0.2 });
+    const reduceMotion = useReducedMotion();
+    const presentation = servicePresentation[service.id] || servicePresentation.dev;
+    const serviceNumber = String(services.findIndex((item) => item.id === service.id) + 1).padStart(2, '0');
+    const isLarge = size === 'large';
 
     return (
-        <motion.div
+        <motion.article
             ref={ref}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.08, ease: [0.2, 0.65, 0.3, 0.9] }}
-            className="group relative"
+            transition={{
+                duration: reduceMotion ? 0 : 0.6,
+                delay: reduceMotion ? 0 : index * 0.08,
+                ease: [0.2, 0.65, 0.3, 0.9],
+            }}
+            className={`${cardStyles.card} ${isLarge ? cardStyles.featured : ''}`}
         >
-            {/* Glow Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#4ec8ef]/0 via-[#308fef]/0 to-[#4460ef]/0 group-hover:from-[#4ec8ef]/10 group-hover:via-[#308fef]/10 group-hover:to-[#4460ef]/10 blur-2xl transition-all duration-500 rounded-3xl" />
+            {/* # Decorative diagrams echo each discipline without competing with its description. */}
+            <svg
+                className={cardStyles.artwork}
+                viewBox="0 0 150 100"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+            >
+                <path d={presentation.artwork} />
+                <circle cx="75" cy="50" r="45" strokeDasharray="2 7" />
+            </svg>
 
-            <div className={`relative bg-gray-900/50 border border-gray-800 rounded-3xl overflow-hidden transition-all duration-500 hover:border-[#4460ef]/50 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(68,96,239,0.1)] ${isLarge ? 'p-8 md:p-10' : 'p-6 md:p-8'}`}>
-                {/* Corner accent */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#4460ef]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
-
-                <div className="relative z-10">
-                    {/* Header: Logo + Icon */}
-                    <div className="flex items-start justify-between mb-5">
-                        <div className="flex items-center gap-4">
-                            {/* Icon badge */}
-                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#4ec8ef]/15 to-[#308fef]/15 border border-[#4ec8ef]/20 flex items-center justify-center text-[#4ec8ef] group-hover:border-[#4ec8ef]/40 group-hover:scale-110 transition-all duration-500">
-                                {serviceIcons[service.id] || serviceIcons.dev}
-                            </div>
-                            {/* Service logo */}
-                            {service.logo && (
-                                <div className="w-12 h-12 p-2 rounded-xl bg-white/5 border border-white/10 group-hover:border-white/20 transition-colors">
-                                    <Image
-                                        src={service.logo}
-                                        alt={`${service.title} logo`}
-                                        width={48}
-                                        height={48}
-                                        className="w-full h-full object-contain"
-                                        unoptimized
-                                    />
-                                </div>
+            <div className={cardStyles.content}>
+                <div className={cardStyles.header}>
+                    <div className={cardStyles.identity}>
+                        <div className={cardStyles.logo}>
+                            {service.logo ? (
+                                <Image
+                                    src={service.logo}
+                                    alt=""
+                                    width={32}
+                                    height={32}
+                                    unoptimized
+                                />
+                            ) : (
+                                serviceIcons[service.id] || serviceIcons.dev
                             )}
                         </div>
-
-                        {/* Arrow that slides in on hover */}
-                        <div className="opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[#4ec8ef]">
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </div>
+                        <span className={cardStyles.category}>{presentation.category}</span>
                     </div>
+                    <span className={cardStyles.index} aria-hidden="true">/{serviceNumber}</span>
+                </div>
 
-                    {/* Title */}
-                    <h3 className={`font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 group-hover:from-[#4ec8ef] group-hover:to-white transition-all duration-500 mb-2 ${isLarge ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>
-                        {service.title}
-                    </h3>
-
-                    {/* Accent line */}
-                    <div className="w-10 h-1 bg-gradient-to-r from-[#4ec8ef] to-[#308fef] rounded-full mb-4 opacity-50 group-hover:opacity-100 group-hover:w-16 transition-all duration-500" />
-
-                    {/* Description */}
-                    <p className={`text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500 ${isLarge ? 'text-base' : 'text-sm line-clamp-3'}`}>
+                <div className={cardStyles.body}>
+                    <h3 className={cardStyles.title}>{service.title}</h3>
+                    <p className={cardStyles.outcome}>{presentation.outcome}</p>
+                    <p className={`${cardStyles.description} ${isLarge ? '' : 'line-clamp-4'}`}>
                         {service.description}
                     </p>
                 </div>
+
+                {/* # These are descriptive capabilities, not buttons or unsupported navigation links. */}
+                <ul className={cardStyles.footer} aria-label={`${service.title} capabilities`}>
+                    {presentation.tags.map((tag) => (
+                        <li key={tag} className={cardStyles.tag}>{tag}</li>
+                    ))}
+                </ul>
             </div>
-        </motion.div>
-    )
+        </motion.article>
+    );
 }

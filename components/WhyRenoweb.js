@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { why_renwoweb_details } from "./data/why_renwoweb_details";
 
 const getIconForIndex = (index) => {
@@ -125,6 +126,13 @@ const WhyRenoweb = () => {
                             </motion.div>
                         ))}
                     </div>
+                </div>
+                {/* # Match the services-page CTA and center the label and fixed-size arrow on one row. */}
+                <div className="mt-14 md:mt-16 flex justify-center">
+                    <Link href="/why-renoweb" className="group inline-flex min-h-[60px] items-center justify-center gap-2 rounded-lg bg-[#4460ef] px-8 py-4 text-center text-base font-semibold leading-6 text-white transition-colors duration-300 hover:bg-[#308fef] sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4ec8ef]">
+                        <span>See What Sets Us Apart</span>
+                        <svg aria-hidden="true" className="block h-5 w-5 shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    </Link>
                 </div>
             </div>
         </section>

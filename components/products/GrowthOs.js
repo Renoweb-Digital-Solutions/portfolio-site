@@ -158,10 +158,10 @@ export default function GrowthOs() {
                         </div>
                     </motion.div>
                     <motion.h1 variants={fadeUp} custom={1} className="text-3xl md:text-4xl font-bold mb-8 leading-tight max-w-4xl mx-auto">
-                        UNLOCK YOUR BUSINESS&apos;S FULL POTENTIAL WITH GROWTH OS
+                        UNLOCK YOUR BUSINESS&apos;S FULL POTENTIAL WITH GROMENTUM
                     </motion.h1>
                     <motion.p variants={fadeUp} custom={2} className="text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                        Unlock your business&apos;s full potential with GROWTH OS, the ultimate operating system for scaling success. This game-changing framework guides you through seven pivotal stages:
+                        Unlock your business&apos;s full potential with GROMENTUM, the ultimate operating system for scaling success. This game-changing framework guides you through seven pivotal stages:
                     </motion.p>
                     <motion.div variants={fadeUp} custom={3}>
                         <a href="https://calendly.com/renowebhq/growth-os-business-scale-session" target="_blank"
@@ -222,10 +222,10 @@ export default function GrowthOs() {
                         className="bg-gradient-to-br from-blue-600/10 via-blue-600/10 to-blue-800/10 border border-blue-600/30 rounded-3xl p-12"
                     >
                         <motion.p variants={fadeUp} className="text-2xl text-gray-200 mb-6 leading-relaxed">
-                            GROWTH OS is more than just a strategy - it&apos;s a mindset.
+                            GROMENTUM is more than just a strategy - it&apos;s a mindset.
                         </motion.p>
                         <motion.p variants={fadeUp} custom={1} className="text-xl text-gray-300 leading-relaxed">
-                            It&apos;s for leaders who refuse to settle for status quo and are hungry for exponential growth. By harnessing the power of GROWTH OS, you&apos;ll be equipped to navigate the complexities of scaling, outmaneuver the competition, and achieve unparalleled success.
+                            It&apos;s for leaders who refuse to settle for status quo and are hungry for exponential growth. By harnessing the power of GROMENTUM, you&apos;ll be equipped to navigate the complexities of scaling, outmaneuver the competition, and achieve unparalleled success.
                         </motion.p>
                     </motion.div>
                 </AnimatedSection>
@@ -244,7 +244,7 @@ export default function GrowthOs() {
                                 ARE YOU READY?
                             </motion.h2>
                             <motion.p variants={fadeUp} custom={1} className="text-xl text-gray-300 mb-8">
-                                Join the leaders who are transforming their businesses with GROWTH OS.
+                                Join the leaders who are transforming their businesses with GROMENTUM.
                             </motion.p>
                             <motion.div variants={fadeUp} custom={2} className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition inline-flex items-center justify-center gap-2 group">

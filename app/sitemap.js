@@ -9,6 +9,13 @@ const baseUrl = 'https://renowebhq.com'
 export default function sitemap() {
     // Static routes
     const staticRoutes = [
+        // # Expose the complete principles page alongside the home-page summary.
+        {
+            url: `${baseUrl}/why-renoweb`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
         {
             url: baseUrl,
             lastModified: new Date(),
