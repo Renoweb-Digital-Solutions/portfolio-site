@@ -1,12 +1,12 @@
 // app/sitemap.js
-import { case_studies_data } from '@/components/data/case_studies'
+import { getLiveCaseStudies } from '@/lib/caseStudies'
 // Import your other data files when ready
 // import { products } from '@/components/data/products'
 // import { blogs } from '@/components/data/blogs'
 
 const baseUrl = 'https://renowebhq.com'
 
-export default function sitemap() {
+export default async function sitemap() {
     // Static routes
     const staticRoutes = [
         // # Expose the complete principles page alongside the home-page summary.
@@ -73,7 +73,8 @@ export default function sitemap() {
     ]
 
     // Dynamic case study routes
-    const caseStudyRoutes = case_studies_data.map((study) => ({
+    const liveCaseStudies = await getLiveCaseStudies()
+    const caseStudyRoutes = liveCaseStudies.map((study) => ({
         url: `${baseUrl}/case-studies/${study.id}`,
         lastModified: study.updatedAt ? new Date(study.updatedAt) : new Date(),
         changeFrequency: 'monthly',

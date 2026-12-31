@@ -8,6 +8,7 @@ import ContactForm from '../shared/ContactForm';
 
 import ShareButton from '../shared/ShareButton';
 import NewsletterForm from '../shared/NewsletterForm';
+import CaseStudyContent from './CaseStudyContent';
 
 // ── Severity dot ──────────────────────────────────────────────────────────────
 const SeverityDot = ({ severity }) => {
@@ -51,6 +52,10 @@ export default function InternalCaseStudyPage({ caseStudy }) {
                 <h1 className="text-4xl md:text-5xl font-bold mb-12 leading-tight">
                     {caseStudy.title}
                 </h1>
+
+                {caseStudy.content ? <CaseStudyContent caseStudy={caseStudy} /> : (
+                <>
+                {/* ── Older studies: fixed sections ──────────────────────── */}
 
                 {/* About Client */}
                 <section className="mb-16">
@@ -336,6 +341,9 @@ export default function InternalCaseStudyPage({ caseStudy }) {
                         </svg>
                         <span className="relative z-10 font-medium">Download Case Study PDF</span>
                     </Link>
+                )}
+
+                </>
                 )}
 
                 <AuthorSection author={caseStudy.author} coAuthor={caseStudy.coAuthor} />

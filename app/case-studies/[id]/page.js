@@ -1,21 +1,14 @@
 import React from 'react'
 
-import { case_studies_data } from '@/components/data/case_studies';
-import { getCaseStudyBySlug } from '@/lib/db';
+import { getLiveCaseStudy } from '@/lib/caseStudies';
 import InternalCaseStudyPage from '@/components/CaseStudiesPage/InternalCaseStudyPage';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
     const { id } = await params;
     
-    // Check DB first for the new SEO structure
-    let caseStudy = await getCaseStudyBySlug(id);
-    
-    // Fallback to local data
-    if (!caseStudy) {
-        caseStudy = case_studies_data.find(study => study.id === id);
-    }
-    
+    const caseStudy = await getLiveCaseStudy(id);
+
     if (!caseStudy) {
         return {
             title: 'Case Study Not Found',
@@ -38,33 +31,28 @@ export async function generateMetadata({ params }) {
     };
 }
 
+// Optional JSON-LD typed in the CMS; ignored when it is not valid JSON.
+function structuredData(text) {
+    try {
+        return text ? JSON.stringify(JSON.parse(text)).replace(/</g, '\\u003c') : null;
+    } catch {
+        return null;
+    }
+}
+
 const page = async ({ params }) => {
     const { id } = await params;
 
-    // Find the case study by id (local first to ensure InternalCaseStudyPage renders safely with expected fields)
-    let caseStudy = case_studies_data.find(study => study.id === id);
-    
-    // If not in local data, attempt DB fetch (in case DB has full structure)
-    if (!caseStudy) {
-        caseStudy = await getCaseStudyBySlug(id);
-    }
+    const caseStudy = await getLiveCaseStudy(id);
 
-    // Handle case when study is not found
-    if (!caseStudy) {
-        return (
-            <div className="min-h-screen bg-black text-white flex items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold mb-4">Case Study Not Found</h1>
-                    <Link href="/case-studies" className="text-blue-400 hover:text-blue-300">
-                        Back to Case Studies
-                    </Link>
-                </div>
-            </div>
-        )
-    }
+    // Missing, archived or deleted in the CMS
+    if (!caseStudy) notFound();
+
+    const schema = structuredData(caseStudy.schemaStructuredData);
 
     return (
         <div>
+            {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />}
             <InternalCaseStudyPage caseStudy={caseStudy} />
         </div>
     )

@@ -66,7 +66,7 @@ export default function ResourcePage() {
                     id: cs.id,
                     category: cs.category || 'Case Study',
                     title: cs.title || cs.client || 'Untitled',
-                    excerpt: cs.excerpt || cs.challenge || cs.summary || '',
+                    excerpt: cs.excerpt || cs.about_client || cs.challenge || cs.summary || '',
                     author: typeof cs.author === 'string' ? cs.author : (cs.author?.name || 'Renoweb Team'),
                     authorRole: cs.author?.role || 'Strategist',
                     date: cs.publishDate || cs.date || '',
